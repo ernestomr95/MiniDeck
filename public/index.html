@@ -1,0 +1,118 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>MiniDeck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="view" id="view-main">
+    <div class="screen">
+      <div class="topline">
+        <div class="clock" id="clock">--:--</div>
+        <div class="top-actions">
+          <span class="conn" id="conn">...</span>
+          <button class="mini" onclick="toggleFullscreen()" id="fsBtn">Pantalla completa</button>
+        </div>
+      </div>
+
+      <div class="panel media" id="panel-media">
+        <div class="media-wrap">
+          <div class="art" id="artWrap"><img id="art" class="art-img" src="" alt=""><div class="art-empty" id="artEmpty">&#9835;</div></div>
+          <div class="media-main">
+            <div class="label">Reproduciendo ahora</div>
+            <div class="title" id="mTitle">Nada reproduciendo</div>
+            <div class="artist" id="mArtist">-</div>
+            <div class="status" id="mStatus">-</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn ctl" onclick="mediaCmd('prev')">&#9664;&#9664;</button>
+          <button class="btn ctl play" onclick="mediaCmd('playpause')" id="playBtn">&#9654; / &#10074;&#10074;</button>
+          <button class="btn ctl" onclick="mediaCmd('next')">&#9654;&#9654;</button>
+        </div>
+      </div>
+
+      <div class="panel audio" id="panel-audio">
+        <div class="panel-head">
+          <div class="label">Salida de audio</div>
+          <div class="label" id="audioCur" style="text-transform:none; letter-spacing:0;">-</div>
+        </div>
+        <div class="apps" id="audioBtns"></div>
+      </div>
+
+      <div class="panel" id="panel-apps">
+        <div class="panel-head">
+          <div class="label">Apps</div>
+          <div class="top-actions">
+            <button class="mini" onclick="toggleApps()" id="appsToggle">+</button>
+            <button class="mini" onclick="toggleEdit()" id="editBtn" style="display:none;">Editar</button>
+          </div>
+        </div>
+        <div id="appsBody" style="display:none;">
+          <div class="apps" id="apps"></div>
+          <div class="add-row" id="addRow" style="display:none;">
+            <input id="scName" class="input" placeholder="Nombre" maxlength="20">
+            <input id="scCmd" class="input" placeholder="Comando (spotify:)" maxlength="120">
+            <button class="btn small" onclick="addShortcut()">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel stats" id="panel-stats">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">CPU</span><span class="stat-value" id="cpuVal">--%</span></div>
+            <canvas class="chart" id="chartCpu" width="200" height="60"></canvas>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">RAM</span><span class="stat-value" id="ramVal">--%</span></div>
+            <div class="stat-sub" id="ramInfo">-</div>
+            <canvas class="chart" id="chartRam" width="200" height="60"></canvas>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">GPU</span><span class="stat-value" id="gpuVal">--%</span></div>
+            <canvas class="chart" id="chartGpu" width="200" height="60"></canvas>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><span class="stat-label">TEMP GPU</span><span class="stat-value" id="gpuTemp">--°C</span></div>
+            <canvas class="chart" id="chartTemp" width="200" height="60"></canvas>
+          </div>
+          <div class="stat stat-mic" onclick="toggleMic()">
+            <div class="stat-top"><span class="stat-label">MICRO</span><span class="stat-value" id="micVal">--</span></div>
+            <div class="stat-sub">Toca para mutear</div>
+          </div>
+        </div>
+      </div>
+      <div class="swipe-hint">Desliza a la derecha para ver botones</div>
+    </div>
+  </div>
+
+  <div class="view" id="view-buttons" style="display:none;">
+    <div class="screen buttons-screen">
+      <div class="topline">
+        <button class="mini" onclick="showView('main')">&#9664; Volver</button>
+        <div class="label" style="margin:0;">Solo botones</div>
+        <button class="mini" onclick="toggleFullscreen()" id="fsBtn2">Pantalla completa</button>
+      </div>
+      <div class="panel big-buttons">
+        <div class="apps big-apps" id="buttonApps"></div>
+        <div class="add-row" id="buttonAddRow" style="display:none;">
+          <input id="scName2" class="input" placeholder="Nombre" maxlength="20">
+          <input id="scCmd2" class="input" placeholder="Comando" maxlength="120">
+          <button class="btn small" onclick="addShortcut2()">Agregar</button>
+        </div>
+        <div class="top-actions" style="margin-top:10px;">
+          <button class="mini" onclick="toggleEdit2()" id="editBtn2">Editar</button>
+          <button class="mini" onclick="showView('main')">Volver</button>
+        </div>
+      </div>
+      <div class="swipe-hint">Desliza a la izquierda para volver</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

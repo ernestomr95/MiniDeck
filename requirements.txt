@@ -1,0 +1,29 @@
+﻿# Requirements (MiniDeck)
+
+## Sistema
+- Windows 10 o Windows 11 (64-bit recomendado)
+- PowerShell (incluido en Windows)
+
+## Software necesario
+- Node.js 18+ (recomendado LTS)
+  https://nodejs.org/
+- Android Platform Tools (ADB)
+  https://developer.android.com/tools/releases/platform-tools
+
+## Hardware / dispositivo
+- PC con Windows
+- Móvil Android con cable USB
+- Depuración USB activada en el móvil
+
+## Opcional
+- GPU NVIDIA + driver con `nvidia-smi` (para mostrar uso y temperatura de GPU)
+- Chrome en el móvil (para "Añadir a pantalla de inicio")
+
+## No requiere
+- No requiere dependencias npm (no hay `npm install`)
+- No requiere Android 10+ (funciona con navegador web en Android viejo)
+- No requiere internet para funcionar (solo local por USB)
+
+## Puerto usado
+- 127.0.0.1:47823 (fijo en esta versión)
+
